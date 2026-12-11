@@ -306,7 +306,13 @@ const ease = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
           r.style.opacity = ring >= 0 && ring < 1 ? String(1 - ring) : '0';
           r.style.transform = `scale(${.4 + ring * .9})`;
         }, [cap ? cap[1] : '', Math.max(0, 1 - Math.min(f, frames - 1 - f) / 6), mouse, (f - ring) / 10]);
-        await page.screenshot({ path: path.join(tmp, `f${String(n++).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 92, clip });
+        await page.screenshot({ path: path.join(tmp, `${sc.full ? 'g' : 'f'}${String(n++).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 92, clip });
+      }
+      // het hele venster is groter dan het speelveld: die beeldjes even groot maken als de rest (ffmpeg wil één maat)
+      if (sc.full) {
+        execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-start_number', String(n - frames), '-i', path.join(tmp, 'g%05d.jpg'),
+          '-frames:v', String(frames), '-vf', `scale=${Math.round(stage.width * SCALE)}:${Math.round(stage.height * SCALE)}:flags=lanczos`,
+          '-q:v', '2', '-start_number', String(n - frames), path.join(tmp, 'f%05d.jpg')]);
       }
     }
     const audio = only ? null : await page.evaluate(() => window.audioRender());
