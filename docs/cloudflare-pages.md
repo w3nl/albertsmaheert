@@ -14,13 +14,15 @@ for it: the build is set up once in Cloudflare's dashboard. It works the same wa
 
 ## Setting it up (once)
 
+This was done in December 2026; the steps are here to check the settings or to set it up again.
+
 1. Log in at <https://dash.cloudflare.com> (the same account that holds the domain is fine).
 2. *Workers & Pages* → *Create application* → *Pages* → *Import an existing Git repository* → *Connect GitHub*. Install
    the Cloudflare app on `w3nl/albertsmaheert` only (*Only select repositories*; if it is already installed for
    `w3nl/timmy`, add this repository to it), then pick the repository.
 3. **Set up builds and deployments:**
-   - Project name: `albertsmaheert`. If `albertsmaheert.pages.dev` is taken, Cloudflare adds a suffix (Timmy ended up
-     at `timmy-7it.pages.dev`); write the real name in this file.
+   - Project name: `albertsmaheert`: the project lives at **`albertsmaheert.pages.dev`** (no suffix was needed,
+     unlike Timmy's `timmy-7it.pages.dev`).
    - Production branch: `main`.
    - Framework preset: *None* (or *Eleventy*, which fills in the same).
    - Build command: `npm run build`
