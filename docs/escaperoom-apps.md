@@ -101,6 +101,7 @@ Het versienummer volgt het spel: `GAME_VERSION` 63 wordt app-versie **1.63.0**. 
 | `npm run build:escaperoom-android` | Het spel in de Android-app zetten; daarna `apps/escaperoom/android` openen in Android Studio. |
 | `npm run icons:escaperoom` | De pictogrammen en de banner opnieuw maken (na een nieuw `icon.svg`). |
 | `npm run store:escaperoom` | De winkelplaatjes opnieuw maken (na veranderingen aan de kamers). |
+| `npm run video:escaperoom` | De promovideo opnieuw maken (na zichtbare veranderingen aan de kamers; nodig: ffmpeg). |
 
 De `build:escaperoom-apk/-aab/-snap`-commando's gebruiken de GitHub CLI (`gh auth login`) en starten de workflow op
 `main`; een andere tak: `npm run build:escaperoom-apk -- --ref <tak>`.
@@ -114,6 +115,29 @@ De `build:escaperoom-apk/-aab/-snap`-commando's gebruiken de GitHub CLI (`gh aut
 | `play/` | Google Play (en de Snap Store) | `feature-graphic.png` (1024×500), `tv-banner.png` (1280×720), `screenshot-*.png` (1920×1080, voor telefoon, tablet en tv) |
 | `chrome/` | Chrome Web Store | `store-icon.png` (128×128), `screenshot-*.jpg` (1280×800), `small-promo-tile.jpg` (440×280), `marquee-promo-tile.jpg` (1400×560) |
 | `snap/` | Snap Store | `featured-banner.png` (720×240); als schermafbeeldingen die uit `play/` |
+| `video/` | Google Play, Chrome Web Store, Snap Store (via YouTube) | `albertsmaheert-escaperoom.mp4`: de promovideo (zie hieronder) |
+
+### Promovideo
+
+`npm run video:escaperoom` maakt `docs/escaperoom-store/video/albertsmaheert-escaperoom.mp4`, net als de video van
+[Timmy](https://github.com/w3nl/timmy): ongeveer een minuut, 2560×1440 (2K), 60 beeldjes per seconde, in het Nederlands, met
+het eigen geluid van het spel (piepjes, akkoordjes en de achtergrondgeluiden per kamer; geen stemmen, want de spraak van
+de browser kun je niet opnemen). Het spel speelt zichzelf in Playwright: een getekende muis gaat langs de kamers van alle
+vier hoofdstukken, klikt op Roelof, lost de dakgoot op, vindt de brief van Harm, start de trekker en opent aan het eind de
+folder van de B&B. Daarna een eindkaart met de link en een QR-code naar het spel (dezelfde als op de poster).
+
+- De scènes, wat de muis doet en de ondertitels staan in `SCENES` in `tools/escaperoom/video.js`. Om er één bij te
+  stellen: `SCENE=museum npm run video:escaperoom` maakt alleen een contactblad (`video/blad-museum.jpg`, niet committen).
+- **Scherp:** de pagina wordt op drie keer de normale grootte gefilmd (het speelveld zo'n 2830×1590 beeldpunten) en dan verkleind naar 2560×1440, nooit vergroot. Elke scène wordt eerst verliesloos bewaard; alleen de laatste stap comprimeert (x264, `crf 16`, `tune animation`).
+- Elk beeldje is precies 1/30 seconde verder, hoe snel de computer ook is: de tijd in de pagina is nep (`page.clock`)
+  en alle CSS-animaties worden per beeldje op die tijd gezet. Het geluid speelt in een `OfflineAudioContext` met dezelfde klok.
+- De muis klikt op klikvlakken (`data-hs`) en knoppen in close-ups: hernoem je die, pas dan de scène aan. Het script stopt
+  met een melding als het iets niet vindt, of als de pagina een fout geeft.
+- Nodig: ffmpeg, en Playwright met Chromium (`PW_CHROMIUM=/pad/naar/chrome` gebruikt een Chromium die er al is).
+- **Op YouTube:** https://youtu.be/qKLTVBIQ2ek (lang: https://www.youtube.com/watch?v=qKLTVBIQ2ek). Google Play, de Chrome
+  Web Store en de Snap Store willen een YouTube-link: vul die in bij de winkel. Een QR-code naar de video staat in
+  [escaperoom-print/](escaperoom-print/) (`qr-youtube.svg` en `.png`). Na een nieuwe video: opnieuw uploaden, en een nieuw
+  adres ook hier en in de QR-codes bijwerken.
 
 ## Installeren
 
