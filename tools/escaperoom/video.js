@@ -3,7 +3,7 @@
 // het altijd doet (een gesprek, een close-up, een puzzel die opgelost wordt). De tijd in de pagina is nep (page.clock)
 // en alle CSS-animaties staan stil en worden per beeldje op de juiste tijd gezet (Web Animations API, zie sync()),
 // zodat elk beeldje precies 1/30 seconde verder is, hoe snel de computer ook is. ffmpeg maakt er een MP4 van:
-// 1920×1080, 30 beeldjes per seconde, in het Nederlands, met het eigen geluid van het spel (piepjes, akkoordjes en de
+// 2560×1440, 60 beeldjes per seconde, in het Nederlands, met het eigen geluid van het spel (piepjes, akkoordjes en de
 // achtergrondgeluiden per kamer): de Web Audio van het spel speelt in een OfflineAudioContext waarvan de klok de video
 // volgt (audioSetup()), die aan het eind wordt gerenderd en als AAC in de video gaat. De stemmen blijven uit (de
 // spraak van de browser kun je niet opnemen).
@@ -24,8 +24,9 @@ const out = path.join(root, 'docs', 'escaperoom-store', 'video');
 const FILE = 'albertsmaheert-escaperoom.mp4';
 const base = 'http://127.0.0.1:4174/escaperoom/', KEY = 'amh-v1';
 // De pagina is 1280×720 en wordt op 3× gefilmd: het speelveld is dan zo'n 2830×1590 beeldpunten, het hele venster
-// 3840×2160. Dat wordt verkleind naar 1920×1080 (full HD), zodat tekst en lijnen scherp zijn (nooit vergroot).
-const W = 1280, H = 720, SCALE = 3, FPS = 30, OUT_W = 1920, OUT_H = 1080;
+// 3840×2160. Dat wordt verkleind naar 2560×1440 (2K), zodat tekst en lijnen scherp zijn (nooit vergroot). 60 beeldjes per
+// seconde, net als het spel zelf: de muis, de dieren en de tekst lopen soepel.
+const W = 1280, H = 720, SCALE = 3, FPS = 60, OUT_W = 2560, OUT_H = 1440;
 const icon = fs.readFileSync(path.join(game, 'icons', 'icon.svg'), 'utf8');
 
 /* Een klikvlak in een kamer: het eerste zichtbare met dit data-hs. */
@@ -313,11 +314,11 @@ const ease = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
           r.style.left = mouse.x + 'px'; r.style.top = mouse.y + 'px';
           r.style.opacity = ring >= 0 && ring < 1 ? String(1 - ring) : '0';
           r.style.transform = `scale(${.4 + ring * .9})`;
-        }, [cap ? cap[1] : '', Math.max(0, 1 - Math.min(f, frames - 1 - f) / 6), mouse, (f - ring) / 10]);
+        }, [cap ? cap[1] : '', Math.max(0, 1 - Math.min(f, frames - 1 - f) / (FPS / 5)), mouse, (f - ring) / (FPS / 3)]);
         await page.screenshot({ path: path.join(tmp, `f${String(f).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 96, clip });
         n++;
       }
-      // per scène: verkleinen naar 1920×1080 en verliesloos bewaren, daarna de grote beeldjes weg (die nemen veel ruimte)
+      // per scène: verkleinen naar OUT_W×OUT_H en verliesloos bewaren, daarna de grote beeldjes weg (die nemen veel ruimte)
       const seg = path.join(tmp, `scene-${String(segs.length).padStart(2, '0')}.mkv`);
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(tmp, 'f%05d.jpg'),
         '-frames:v', String(frames), '-vf', `scale=${OUT_W}:${OUT_H}:flags=lanczos,format=yuv444p`,
