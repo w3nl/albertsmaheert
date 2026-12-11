@@ -134,8 +134,10 @@ folder van de B&B. Daarna een eindkaart met de link en een QR-code naar het spel
 - De muis klikt op klikvlakken (`data-hs`) en knoppen in close-ups: hernoem je die, pas dan de scène aan. Het script stopt
   met een melding als het iets niet vindt, of als de pagina een fout geeft.
 - Nodig: ffmpeg, en Playwright met Chromium (`PW_CHROMIUM=/pad/naar/chrome` gebruikt een Chromium die er al is).
-- Google Play, de Chrome Web Store en de Snap Store willen een link naar YouTube: zet de video daar (openbaar of niet
-  vermeld) en vul de link in bij de winkel.
+- **Op YouTube:** https://youtu.be/qKLTVBIQ2ek (lang: https://www.youtube.com/watch?v=qKLTVBIQ2ek). Google Play, de Chrome
+  Web Store en de Snap Store willen een YouTube-link: vul die in bij de winkel. Een QR-code naar de video staat in
+  [escaperoom-print/](escaperoom-print/) (`qr-youtube.svg` en `.png`). Na een nieuwe video: opnieuw uploaden, en een nieuw
+  adres ook hier en in de QR-codes bijwerken.
 
 ## Installeren
 
