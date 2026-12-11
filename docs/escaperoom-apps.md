@@ -128,6 +128,7 @@ folder van de B&B. Daarna een eindkaart met de link en een QR-code naar het spel
 
 - De scènes, wat de muis doet en de ondertitels staan in `SCENES` in `tools/escaperoom/video.js`. Om er één bij te
   stellen: `SCENE=museum npm run video:escaperoom` maakt alleen een contactblad (`video/blad-museum.jpg`, niet committen).
+- **Scherp:** de pagina wordt op drie keer de normale grootte gefilmd (het speelveld zo'n 2830×1590 beeldpunten) en dan verkleind naar 1920×1080, nooit vergroot. Elke scène wordt eerst verliesloos bewaard; alleen de laatste stap comprimeert (x264, `crf 16`, `tune animation`).
 - Elk beeldje is precies 1/30 seconde verder, hoe snel de computer ook is: de tijd in de pagina is nep (`page.clock`)
   en alle CSS-animaties worden per beeldje op die tijd gezet. Het geluid speelt in een `OfflineAudioContext` met dezelfde klok.
 - De muis klikt op klikvlakken (`data-hs`) en knoppen in close-ups: hernoem je die, pas dan de scène aan. Het script stopt

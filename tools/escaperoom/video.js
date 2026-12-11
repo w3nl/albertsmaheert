@@ -23,7 +23,9 @@ const root = path.join(__dirname, '..', '..'), game = path.join(root, 'src', 'es
 const out = path.join(root, 'docs', 'escaperoom-store', 'video');
 const FILE = 'albertsmaheert-escaperoom.mp4';
 const base = 'http://127.0.0.1:4174/escaperoom/', KEY = 'amh-v1';
-const W = 1280, H = 720, SCALE = 2, FPS = 30;   // de pagina is 1280×720; gefilmd wordt het speelveld (crop()), als 1920×1080
+// De pagina is 1280×720 en wordt op 3× gefilmd: het speelveld is dan zo'n 2830×1590 beeldpunten, het hele venster
+// 3840×2160. Dat wordt verkleind naar 1920×1080 (full HD), zodat tekst en lijnen scherp zijn (nooit vergroot).
+const W = 1280, H = 720, SCALE = 3, FPS = 30, OUT_W = 1920, OUT_H = 1080;
 const icon = fs.readFileSync(path.join(game, 'icons', 'icon.svg'), 'utf8');
 
 /* Een klikvlak in een kamer: het eerste zichtbare met dit data-hs. */
@@ -242,6 +244,7 @@ const ease = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
     const total = scenes.reduce((t, s) => t + Math.round(s.secs * FPS), 0) / FPS;
     await page.evaluate(total => { soundOn = true; voiceOn = false; window.audioSetup(total); }, total);
 
+    const segs = [];
     let n = 0, mouse = { x: stage.x + stage.width * .85, y: stage.y + stage.height * .8 };
     for (const sc of scenes) {
       const frames = Math.round(sc.secs * FPS), t0 = n / FPS;
@@ -311,21 +314,25 @@ const ease = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
           r.style.opacity = ring >= 0 && ring < 1 ? String(1 - ring) : '0';
           r.style.transform = `scale(${.4 + ring * .9})`;
         }, [cap ? cap[1] : '', Math.max(0, 1 - Math.min(f, frames - 1 - f) / 6), mouse, (f - ring) / 10]);
-        await page.screenshot({ path: path.join(tmp, `${sc.full ? 'g' : 'f'}${String(n++).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 92, clip });
+        await page.screenshot({ path: path.join(tmp, `f${String(f).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 96, clip });
+        n++;
       }
-      // het hele venster is groter dan het speelveld: die beeldjes even groot maken als de rest (ffmpeg wil één maat)
-      if (sc.full) {
-        execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-start_number', String(n - frames), '-i', path.join(tmp, 'g%05d.jpg'),
-          '-frames:v', String(frames), '-vf', `scale=${Math.round(stage.width * SCALE)}:${Math.round(stage.height * SCALE)}:flags=lanczos`,
-          '-q:v', '2', '-start_number', String(n - frames), path.join(tmp, 'f%05d.jpg')]);
-      }
+      // per scène: verkleinen naar 1920×1080 en verliesloos bewaren, daarna de grote beeldjes weg (die nemen veel ruimte)
+      const seg = path.join(tmp, `scene-${String(segs.length).padStart(2, '0')}.mkv`);
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(tmp, 'f%05d.jpg'),
+        '-frames:v', String(frames), '-vf', `scale=${OUT_W}:${OUT_H}:flags=lanczos,format=yuv444p`,
+        '-c:v', 'libx264', '-qp', '0', '-preset', 'ultrafast', seg]);
+      segs.push(seg);
+      for (const x of fs.readdirSync(tmp)) if (/^f\d+\.jpg$/.test(x)) fs.rmSync(path.join(tmp, x));
     }
+    fs.writeFileSync(path.join(tmp, 'scenes.txt'), segs.map(x => `file '${x}'`).join('\n'));
+    const video = ['-f', 'concat', '-safe', '0', '-i', path.join(tmp, 'scenes.txt')];
     const audio = only ? null : await page.evaluate(() => window.audioRender());
     await page.close();
     if (errors.length) throw new Error('Fouten in de pagina:\n' + errors.join('\n'));
     if (only) {
       const sheet = path.join(out, `blad-${only}.jpg`);
-      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(tmp, 'f%05d.jpg'),
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...video,
         '-vf', `select='not(mod(n\\,${Math.ceil(n / 24)}))',scale=400:225,tile=4x6`, '-frames:v', '1', sheet]);
       console.log('Contactblad:', path.relative(root, sheet));
     } else {
@@ -335,9 +342,10 @@ const ease = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
       // eerst in tmp maken, dan naast de video kopiëren en pas daarna hernoemen (in één keer): een mislukte poging
       // maakt de video die er is niet kapot
       const file = path.join(out, FILE), part = path.join(tmp, 'video.mp4'), next = file + '.nieuw';
-      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(tmp, 'f%05d.jpg'),
+      // tune animation: voor getekende vlakken en scherpe randen; crf 16 houdt de tekst scherp
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...video,
         '-i', path.join(tmp, 'geluid.wav'), '-map', '0:v', '-map', '1:a',
-        '-vf', 'scale=1920:1080:flags=lanczos', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-preset', 'slow',
+        '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', '-preset', 'slow', '-tune', 'animation', '-r', String(FPS),
         '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', part]);
       try { fs.copyFileSync(part, next); fs.renameSync(next, file); } finally { fs.rmSync(next, { force: true }); }
       console.log('Video:', path.relative(root, file), `(${(fs.statSync(file).size / 1e6).toFixed(1)} MB, ${(n / FPS).toFixed(1)} s)`);
