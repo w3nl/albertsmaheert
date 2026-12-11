@@ -124,7 +124,7 @@ De `build:escaperoom-apk/-aab/-snap`-commando's gebruiken de GitHub CLI (`gh aut
 het eigen geluid van het spel (piepjes, akkoordjes en de achtergrondgeluiden per kamer; geen stemmen, want de spraak van
 de browser kun je niet opnemen). Het spel speelt zichzelf in Playwright: een getekende muis gaat langs de kamers van alle
 vier hoofdstukken, klikt op Roelof, lost de dakgoot op, vindt de brief van Harm, start de trekker en opent aan het eind de
-folder van de B&B. Daarna een eindkaart met waar je kunt spelen.
+folder van de B&B. Daarna een eindkaart met de link en een QR-code naar het spel (dezelfde als op de poster).
 
 - De scènes, wat de muis doet en de ondertitels staan in `SCENES` in `tools/escaperoom/video.js`. Om er één bij te
   stellen: `SCENE=museum npm run video:escaperoom` maakt alleen een contactblad (`video/blad-museum.jpg`, niet committen).

@@ -71,12 +71,12 @@ const SCENES = [
 const TEXT = {
   tagline: 'Een escaperoom op de boerderij',
   sub: 'Vier hoofdstukken · negen kamers · 22 puzzels',
-  free: 'Gratis · geen reclame · werkt ook zonder internet',
-  where: 'Speel in je browser, op Android, Google TV, Chromebook, in Chrome en op Linux',
   url: 'albertsmaheert.nl/escaperoom'
 };
 const titleCard = () => `${icon}<h1>Het Geheim van de<br>Albertsmaheert<span>!</span></h1><p>${TEXT.tagline}</p><small>${TEXT.sub}</small>`;
-const endCard = () => `${icon}<h1>Het Geheim van de<br>Albertsmaheert<span>!</span></h1><p>${TEXT.free}</p><small>${TEXT.where}</small><div class="url">${TEXT.url}</div>`;
+// de QR-code naar https://albertsmaheert.nl/escaperoom/, dezelfde als op de poster (docs/escaperoom-print/)
+const qr = fs.readFileSync(path.join(root, 'docs', 'escaperoom-print', 'qr-escaperoom.svg'), 'utf8');
+const endCard = () => `${icon}<h1>Het Geheim van de<br>Albertsmaheert<span>!</span></h1><div class="go"><div class="qr">${qr}</div><div class="url">${TEXT.url}</div></div>`;
 
 // in de pagina, vóór het spel: de laag voor ondertitels, kaarten en de muis, en het geluid op de klok van de video
 function pageSetup() {
@@ -94,7 +94,10 @@ function pageSetup() {
       #promoCard h1 span{color:#e8b04a}
       #promoCard p{margin:4px 0 0;font:700 38px "Caveat",cursive;color:#e8b04a}
       #promoCard small{font:400 16px "IBM Plex Mono",monospace;letter-spacing:.05em;color:#c9b393}
-      #promoCard .url{margin-top:8px;padding:6px 22px;border-radius:10px;background:#e8b04a;color:#1e1610;font-size:26px;font-weight:700}
+      #promoCard .go{display:flex;align-items:center;gap:22px;margin-top:10px}
+      #promoCard .qr{padding:8px;border-radius:10px;background:#f8f0e0;line-height:0;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+      #promoCard .qr svg{width:124px;height:124px;filter:none}
+      #promoCard .url{padding:6px 22px;border-radius:10px;background:#e8b04a;color:#1e1610;font-size:26px;font-weight:700}
       #promoFade{position:absolute;inset:0;background:#140e09;opacity:0}
       #promoMouse{position:absolute;left:0;top:0;width:30px;height:30px;margin:-3px 0 0 -5px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
       #promoRing{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #e8b04a;opacity:0}`;
