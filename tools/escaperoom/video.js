@@ -339,9 +339,9 @@ const ease = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
       if (!(audio.peak > .001)) throw new Error('Het geluid is stil');
       fs.writeFileSync(path.join(tmp, 'geluid.wav'), Buffer.from(audio.wav, 'base64'));
       console.log(`Geluid: piek ${audio.peak.toFixed(3)}, ${(20 * Math.log10(audio.gain)).toFixed(1)} dB luider`);
-      // eerst in tmp maken, dan naast de video kopiëren en pas daarna hernoemen (in één keer): een mislukte poging
+      // eerst in tmp maken, dan naast de video kopiëren en pas daarna hernoemen (in één keer, en pas als het kopiëren gelukt is): een mislukte poging
       // maakt de video die er is niet kapot
-      const file = path.join(out, FILE), part = path.join(tmp, 'video.mp4'), next = file + '.nieuw';
+      const file = path.join(out, FILE), part = path.join(tmp, 'video.mp4'), next = `${file}.${process.pid}.nieuw`;   // eigen naam per run: twee runs tegelijk zitten elkaar niet in de weg
       // tune animation: voor getekende vlakken en scherpe randen; crf 16 houdt de tekst scherp
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...video,
         '-i', path.join(tmp, 'geluid.wav'), '-map', '0:v', '-map', '1:a',
