@@ -201,12 +201,14 @@ const ease = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
   // de spelserver (dezelfde als voor de tests), als hij nog niet draait
   let server = null;
   try { await fetch(base); } catch (e) {
-    server = spawn(process.execPath, [path.join(root, 'tests', 'escaperoom', 'serve.js')], { stdio: 'ignore' });
+    // met PORT=4174: serve.js luistert anders op een PORT uit de omgeving, en base wijst naar 4174
+    server = spawn(process.execPath, [path.join(root, 'tests', 'escaperoom', 'serve.js')], { stdio: 'ignore', env: { ...process.env, PORT: '4174' } });
     for (let i = 0; i < 50; i++) { try { await fetch(base); break; } catch (e) { await new Promise(r => setTimeout(r, 100)); } }
   }
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'amh-video-'));
-  const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
+  let browser = null;
   try {
+    browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
     const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: SCALE });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
@@ -327,18 +329,21 @@ const ease = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
       if (!(audio.peak > .001)) throw new Error('Het geluid is stil');
       fs.writeFileSync(path.join(tmp, 'geluid.wav'), Buffer.from(audio.wav, 'base64'));
       console.log(`Geluid: piek ${audio.peak.toFixed(3)}, ${(20 * Math.log10(audio.gain)).toFixed(1)} dB luider`);
-      // eerst ernaast, zodat een mislukte poging de video die er is niet kapotmaakt
-      const file = path.join(out, FILE), part = path.join(tmp, 'video.mp4');
+      // eerst in tmp maken, dan naast de video kopiëren en pas daarna hernoemen (in één keer): een mislukte poging
+      // maakt de video die er is niet kapot
+      const file = path.join(out, FILE), part = path.join(tmp, 'video.mp4'), next = file + '.nieuw';
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(tmp, 'f%05d.jpg'),
         '-i', path.join(tmp, 'geluid.wav'), '-map', '0:v', '-map', '1:a',
         '-vf', 'scale=1920:1080:flags=lanczos', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-preset', 'slow',
         '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', part]);
-      fs.copyFileSync(part, file);
+      try { fs.copyFileSync(part, next); fs.renameSync(next, file); } finally { fs.rmSync(next, { force: true }); }
       console.log('Video:', path.relative(root, file), `(${(fs.statSync(file).size / 1e6).toFixed(1)} MB, ${(n / FPS).toFixed(1)} s)`);
     }
   } finally {
-    await browser.close();
-    if (server) server.kill();
-    fs.rmSync(tmp, { recursive: true, force: true });
+    // de server en de map met beeldjes gaan altijd weg, ook als de browser niet start of niet netjes sluit
+    try { if (browser) await browser.close(); } finally {
+      if (server) server.kill();
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
   }
 })().catch(e => { console.error(e); process.exit(1); });
