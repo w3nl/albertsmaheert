@@ -29,6 +29,10 @@ Add these repository Actions secrets in GitHub under **Settings > Secrets and va
 
 Missing credentials or a failed purge mark the workflow as failed, but do not roll back the completed Pages deployment.
 
+## Pull-request previews
+
+Every pull request can get a preview of the whole site, escape room included, on **Cloudflare Pages** (`https://<branch>.albertsmaheert.pages.dev`). It is set up once in Cloudflare's dashboard; nothing in the repository builds it. See [docs/cloudflare-pages.md](docs/cloudflare-pages.md).
+
 ## Copilot issues
 
 For larger site changes, create an **Agent Task** issue with a clear goal and acceptance criteria. When GitHub Copilot coding agent is enabled for the repository, assign it to the issue and review its pull request before merging.
