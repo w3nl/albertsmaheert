@@ -146,3 +146,6 @@ vite.config.ts.timestamp-*
 # Playwright (escape room tests)
 test-results/
 playwright-report/
+
+# Contactbladen van de promovideo (SCENE=… npm run video:escaperoom)
+docs/escaperoom-store/video/blad-*.jpg
