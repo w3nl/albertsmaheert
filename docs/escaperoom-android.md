@@ -62,10 +62,13 @@ goed: kwijt = geen updates meer.
      eist een beleid dat specifiek over de app gaat, op een openbare https-pagina, en een link ernaartoe in de app
      zelf (het titelscherm, de voetregel en Logeren → Contact).
    - **Toegang tot de app:** alles is zonder inloggen te gebruiken.
-   - **Advertenties:** nee.
+   - **Advertenties:** de app gebruikt geen advertentienetwerk, maar promoot wel de eigen B&B en biedt een
+     reserveringsmogelijkheid. Controleer aan de hand van de
+     [Play-richtlijnen voor de advertentieverklaring](https://support.google.com/googleplay/android-developer/answer/9859455?hl=nl)
+     welke keuze past. Geen advertentienetwerk betekent niet automatisch dat je **Nee** kunt invullen.
    - **Contentclassificatie:** vragenlijst invullen (een puzzelspel zonder geweld, chat of aankopen).
    - **Doelgroep:** kies de leeftijden die je wilt (bijvoorbeeld vanaf 9 jaar). Kies je ook kinderen onder 13, dan
-     gelden de Families-regels; de app voldoet daaraan (geen reclame, niets verzameld).
+     gelden de Families-regels. Toets ook de promotie voor de B&B en het reserveringsformulier aan die regels.
    - **Gegevensveiligheid:** er worden geen gegevens verzameld of gedeeld. De app vraagt alleen internet, voor het
      reserveringsformulier van bedandbreakfast.nl (dat valt onder hun beleid).
    - Overheid, financiële functies, gezondheid: nee.
