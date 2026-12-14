@@ -133,12 +133,8 @@ komen updates vanzelf.
    ```
 5. **De winkelpagina** (snapcraft.io → *My snaps* → albertsmaheert → *Listing*):
    - **Titel:** Het Geheim van de Albertsmaheert
-   - **Samenvatting:** Een escaperoom op de boerderij en B&B Albertsmaheert
-   - **Beschrijving:** bijvoorbeeld: *Je komt op vrijdagavond met de fiets aan bij B&B Albertsmaheert aan de Wolddijk.
-     Ditty en Roelof heten je welkom, maar in de oude paardenstal ligt al honderd jaar een brief van knecht Harm. Zoek
-     zijn schat: van de Paardenstal en de hooizolder tot het boerenmuseum van Roelof, het platte dak en het feest in de
-     zaal. Vier hoofdstukken vol puzzels, grapjes en dieren op het erf. Speel met muis, toetsenbord of controller. Geen
-     reclame, niets te kopen, niets verzameld.*
+   - **Samenvatting** en **Beschrijving:** de korte en volledige beschrijving uit
+     [escaperoom-winkels.md](escaperoom-winkels.md#snap-store)
    - **Categorie:** Games
    - **Pictogram:** `src/escaperoom/icons/icon-512.png`
    - **Featured banner:** [featured-banner.png](escaperoom-store/snap/featured-banner.png) (720 × 240 pixels). Opnieuw

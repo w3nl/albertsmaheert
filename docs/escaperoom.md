@@ -170,7 +170,7 @@ Prestaties (`ACH`): `paardje`, `ree`, `haas`, `moi` (het welkomsbord 2×, of het
 ## Valkuilen
 
 Alles uit de blueprint en het Sinterklaas-spel geldt. Vooral:
-- **Leg de rugzak uit waar je hem voor het eerst nodig hebt.** Spelers zien de vakjes onder het speelveld niet vanzelf als iets om eerst aan te klikken. `useHow(ding, doel)` geeft de zin (klik/tik, onder of rechts naast het speelveld); hij staat bij de zaklamp (hoofdstuk 1) en bij de oude sleutel en het kistje (hoofdstuk 3, dat je ook los kunt starten). Liggend op een telefoon is alleen het woord "Rugzak" te zien, niet de uitleg ernaast.
+- **Leg de rugzak uit waar je hem voor het eerst nodig hebt.** Spelers zien de vakjes onder het speelveld niet vanzelf als iets om eerst aan te klikken. `useHow(ding, doel)` geeft de zin (klik/tik, onder of rechts naast het speelveld); hij staat bij de zaklamp (hoofdstuk 1) en bij de oude sleutel en het kistje (hoofdstuk 3, dat je opnieuw kunt starten zodra je het gehaald hebt). Liggend op een telefoon is alleen het woord "Rugzak" te zien, niet de uitleg ernaast.
 - **Klikvlak-ids delen één naamruimte.** `roelof`, `ditty` en `paardje` bestaan in meer kamers: elk volgend hoofdstuk bewaart de vorige handler (`H1`, `H2`, `H3`) en geeft door als de kamer niet de zijne is.
 - **SVG-ids en CSS-klassen zijn globaal:** gebruik het voorvoegsel van de kamer.
 - **Volgorde in een SVG = wat ervoor staat.** De vloer van het museum staat vroeg in het bestand, anders bedekt hij de karntonnen.

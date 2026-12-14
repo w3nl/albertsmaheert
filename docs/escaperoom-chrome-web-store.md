@@ -31,7 +31,7 @@ selecteer `dist/escaperoom-chrome/`.
 1. Log in op het [ontwikkelaarsdashboard van de Chrome Web Store](https://chromewebstore.google.com/devconsole)
    (eenmalig registratiegeld; een bestaand account van TripScouts kan ook).
 2. **Nieuw item** → sleep `dist/albertsmaheert-chrome.zip` in het vak.
-3. **Winkelvermelding:** de beschrijving uit [escaperoom-linux.md](escaperoom-linux.md) (stap 5), categorie *Games*,
+3. **Winkelvermelding:** naam, samenvatting en beschrijving uit [escaperoom-winkels.md](escaperoom-winkels.md#chrome-web-store), categorie *Games*,
    taal Nederlands. De plaatjes staan in [escaperoom-store/chrome/](escaperoom-store/chrome/), gemaakt met
    `npm run store:escaperoom`:
    - **Winkelpictogram:** `store-icon.png` (128×128: de tekening 96×96 met 16 px doorzichtige rand, zoals Google vraagt)

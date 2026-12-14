@@ -108,7 +108,10 @@ De `build:escaperoom-apk/-aab/-snap`-commando's gebruiken de GitHub CLI (`gh aut
 
 ### Winkelplaatjes
 
-`npm run store:escaperoom` maakt ze uit het spel zelf, in `docs/escaperoom-store/`:
+`npm run store:escaperoom` maakt ze uit het spel zelf, in `docs/escaperoom-store/`. Elke schermafbeelding laat een
+echt moment zien (een gesprek of een puzzel, `SHOTS` in `tools/escaperoom/store.js`), want in een winkel kijkt men vooral
+naar de eerste paar. De teksten (naam, beschrijvingen, tags, YouTube) en welk plaatje waarheen gaat:
+[escaperoom-winkels.md](escaperoom-winkels.md).
 
 | Map | Voor | Wat |
 |---|---|---|

@@ -50,7 +50,8 @@ goed: kwijt = geen updates meer.
 1. **Account:** [play.google.com/console](https://play.google.com/console). Een bestaand account (van TripScouts of
    Ardennen) kan gewoon.
 2. **App maken:** **Home → App maken**:
-   - App-naam: `Het Geheim van de Albertsmaheert`
+   - App-naam: `Albertsmaheert – Escaperoom` (Google Play staat hoogstens 30 tekens toe; *Het Geheim van de
+     Albertsmaheert* heeft er 32)
    - Standaardtaal: **Nederlands – nl-NL**
    - App of game: **Game**; gratis of betaald: **Gratis**
    - Vink de verklaringen aan → **App maken**.
@@ -68,16 +69,17 @@ goed: kwijt = geen updates meer.
    - **Gegevensveiligheid:** er worden geen gegevens verzameld of gedeeld. De app vraagt alleen internet, voor het
      reserveringsformulier van bedandbreakfast.nl (dat valt onder hun beleid).
    - Overheid, financiële functies, gezondheid: nee.
-5. **Winkelvermelding** (**Groeien → Winkelvermelding**):
-   - **Korte beschrijving** (80 tekens): *Een escaperoom op de boerderij: zoek de schat van knecht Harm.*
-   - **Volledige beschrijving:** de tekst uit [escaperoom-linux.md](escaperoom-linux.md) (stap 5, *Beschrijving*).
+5. **Winkelvermelding** (**Groeien → Winkelvermelding**): alles staat klaar in
+   [escaperoom-winkels.md](escaperoom-winkels.md#google-play): de naam, de korte en volledige beschrijving, categorie
+   **Puzzel** en tags, de video, en welke plaatjes in welke volgorde:
    - **Pictogram** (512×512): `src/escaperoom/icons/icon-512.png`
    - **Feature graphic** (1024×500): [feature-graphic.png](escaperoom-store/play/feature-graphic.png)
-   - **Schermafbeeldingen** (telefoon, tablet en tv): de `screenshot-*.png` in [escaperoom-store/play/](escaperoom-store/play/)
+   - **Schermafbeeldingen** (telefoon, tablet, Chromebook en tv): de `screenshot-*.png` in [escaperoom-store/play/](escaperoom-store/play/)
    - **Tv-banner** (1280×720): [tv-banner.png](escaperoom-store/play/tv-banner.png)
-   - Categorie **Puzzel** (of **Avontuur**); website `https://albertsmaheert.nl/`
+   - **Video:** de YouTube-link van de promovideo
 
-   Nieuwe plaatjes maken: `npm run store:escaperoom`.
+   Nieuwe plaatjes maken: `npm run store:escaperoom`. Bij elke nieuwe versie: de tekst voor *Wat is er nieuw* (zie
+   dezelfde pagina).
 
 ### C. De eerste versie (interne test)
 
