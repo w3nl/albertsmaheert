@@ -135,7 +135,7 @@ const H = {
     say(["Mèèèh! Drie geitjes in het veld voor de boerderij. Een witte, een bruine en een zwarte.", ['roelof', "Vroeger hadden we koeien en schapen. De laatste jaren houden de geitjes het gras kort. En ze eten alles, ook de bloemen van Ditty."]]); },
   ballon(){ gag('#ef-balloons', 'bob', 1200); beep(700, .05, 'sine', .04); say(S.ch === 4 ? "Rode ballonnen aan de wagen. Het feest in de zaal is begonnen!" : S.ch > 1 ? "Rode ballonnen aan de wagen. Vanavond is er feest in de zaal." : "Rode ballonnen aan de wagen. Morgen is er feest in de zaal."); },
   wiel(){ gag('#ef-wheel', 'spin', 2200); beep(200, .1, 'triangle', .04); say(["Je geeft het wagenwiel een zetje. Het draait knarsend een rondje.", "Een houten wiel met een ijzeren band eromheen. Die band zette de smid er gloeiend heet om: als hij afkoelt, krimpt hij, en dan zit alles muurvast."]); },
-  hoef(){ S.f.hoefTaken = true; give('hoefijzer'); applyVisuals(); say(["In het gras onder de wagen glimt iets. Een oud hoefijzer!", "Roestig, met nog een paar nagelgaatjes. Dat bewaar je."]); },
+  hoef(){ S.f.hoefTaken = true; give('hoefijzer'); applyVisuals(); say(["In het gras onder de wagen glimt iets. Een oud hoefijzer!", "Roestig, met nog een paar nagelgaatjes. Je stopt het in je rugzak."]); },
   fiets(){ say(["Jouw fiets, met fietstassen. Je bent hier langs de knooppunten naartoe gefietst, over de dijkjes en langs de weilanden.", "De laatste kilometers ging het vanzelf. Het is hier zo plat als een pannenkoek."]); },
   knoop(){ say(["Een groen-wit bordje van de fietsknooppunten. Je fietst van nummer naar nummer, zonder kaart.", "Vanaf hier rijd je zo naar oude kerkjes, wierden, molens en de scheve toren van Bedum."], () => openBnB('omgeving')); },
   martini(){ S.ach.martini = true; save(); say(["Ver weg aan de horizon steekt een torentje boven de bomen uit.", "Dat is de Martinitoren, in de stad Groningen: hemelsbreed 7,5 kilometer hiervandaan. Die zie je zo ver omdat het land zo plat is."]); },
@@ -234,6 +234,7 @@ function gootDone(){
   applyVisuals(); give('zaklamp');
   say([['roelof', "Hè hè. Hoor je het? Het water klatert nu netjes naar de regenpijp. Dank je wel!"],
        ['roelof', "Hier, neem mijn zaklamp mee. In de oude paardenstal is het 's avonds in de hoeken pikdonker."],
+       ['sys', "De zaklamp zit nu in je rugzak. " + useHow('de zaklamp', 'de plek waar je hem wilt gebruiken')],
        ['roelof', "Ditty is even naar Bedum. Je sleutel ligt in het kastje bij de voordeur. O, en vind je ergens een hoefijzer: hang het met de open kant naar boven. Anders valt het geluk eruit."],
        ['sys', "Roelof klimt van de ladder en sjouwt hem naar de schuur."]]);
 }

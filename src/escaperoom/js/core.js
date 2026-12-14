@@ -125,6 +125,13 @@ function renderInv(){
 function give(id){ if(!S.inv.includes(id)) S.inv.push(id); justGiven = id; chord([523,659,784]); renderInv(); save(); }
 function take(id){ S.inv = S.inv.filter(x=>x!==id); if(sel===id) sel=null; renderInv(); save(); }
 const has = id => S.inv.includes(id);
+/* Hoe je iets uit je rugzak gebruikt, voor in een gesprek. De rugzak staat onder het speelveld, en liggend op een
+   telefoon rechts ernaast (css/phone.css). */
+function useHow(thing, target){
+  const where = matchMedia('(orientation:landscape) and (max-height:500px)').matches ? 'rechts naast het speelveld' : 'onder het speelveld';
+  const verb = matchMedia('(hover: none)').matches ? 'Tik' : 'Klik';
+  return tx('{verb} in je rugzak ({where}) eerst op {thing} en dan op {target}.', { verb, where, thing, target });
+}
 
 /* ---------- rustig tonen en verbergen ----------
    vis(selector, aan) laat een deel van een kamer zien of verdwijnen. Als je het kunt zien gebeuren, gaat het zacht
