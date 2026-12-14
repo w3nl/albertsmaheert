@@ -54,7 +54,7 @@ VAST? GEEN PROBLEEM
 Vraag een hint, of laat het houten hobbelpaardje iets zien: het knikt je de goede kant op. Met "Toon" zie je alles waar je op kunt klikken. Je spel wordt vanzelf bewaard, en een hoofdstuk dat je gehaald hebt, kun je altijd opnieuw spelen.
 
 ECHT BESTAAND
-De Albertsmaheert bestaat echt: een bed and breakfast met zaal en boerenmuseum, vlak bij de stad Groningen. Ditty en Roelof zijn getekend naar de echte gastvrouw en gastheer, en de kamers, het museum en het erf naar de echte boerderij. Na het spel kun je er zelf komen logeren.
+De Albertsmaheert bestaat echt: een bed and breakfast met zaal en boerenmuseum, vlak bij de stad Groningen. Ditty en Roelof zijn getekend naar de echte gastvrouw en gastheer, en de kamers, het museum en het erf naar de echte boerderij. In het spel kun je de echte B&B bekijken en, als je wilt, een verblijf boeken. Reserveren is niet nodig om het spel uit te spelen.
 
 SPELEN ZOALS JIJ WILT
 • Op telefoon, tablet, Chromebook en Google TV
@@ -63,7 +63,7 @@ SPELEN ZOALS JIJ WILT
 • Met geluiden per kamer, en stemmen die het gesprek voorlezen (als je toestel dat kan)
 • Scores, beste tijden en prestaties om te verzamelen
 
-Geen reclame, niets te kopen, geen account nodig en geen gegevens verzameld. Je voortgang blijft op je toestel.
+Het spel is gratis, zonder betaalde spelonderdelen. Je hebt geen account nodig. Het spel verzamelt geen gegevens en je voortgang blijft op je toestel.
 ```
 
 ### Wat is er nieuw (bij een nieuwe versie)
@@ -152,7 +152,7 @@ Google Play: https://play.google.com/store/apps/details?id=nl.albertsmaheert.esc
 Linux (Snap Store): https://snapcraft.io/albertsmaheert
 Kom echt logeren: https://albertsmaheert.nl/
 
-Vier hoofdstukken vol puzzels over het boerenleven van vroeger, voor jong en oud. Werkt zonder internet, met aanraken, muis, toetsenbord of controller. Geen reclame en niets te kopen.
+Vier hoofdstukken vol puzzels over het boerenleven van vroeger, voor jong en oud. Werkt zonder internet, met aanraken, muis, toetsenbord of controller. Het spel is gratis. Een echt verblijf boeken is optioneel en staat los van het spel.
 
 0:00 Welkom op de Wolddijk
 0:14 De Paardenstal en de hooizolder
