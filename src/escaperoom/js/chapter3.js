@@ -33,13 +33,13 @@ Object.assign(H, {
   },
   kistje(){
     if(S.ch > 3) return say("Het kistje van Thedema staat open. Er liggen vier letters in: G, R, U en P. De grup!");
-    if(!S.f.kistOpen) return say(has('oudesleutel') ? "Het kistje van Thedema, van donker hout met koperen banden. Het slot heeft een sleutelgat met een krul. Gebruik de oude sleutel." : "Op slot.");
+    if(!S.f.kistOpen) return say(has('oudesleutel') ? ["Het kistje van Thedema, van donker hout met koperen banden. Het slot heeft een sleutelgat met een krul.", "De oude sleutel past vast. " + useHow('de oude sleutel', 'het kistje')] : "Op slot.");
     if(LETTERS.every(([k]) => S.f[k])) return openWoord();
     openHarm3();
   },
   bascule(){ if(F(3).bascule) return say("De bascule staat in evenwicht. Onder het schaaltje lag het koperen plaatje met de G."); openBascule(); },
   karn(){ if(F(3).karn) return say("De karntonnen. Op de bodem van de grootste is een R gebrand."); openKarn(); },
-  spreuk(){ if(F(3).spreuk) return say("Nait soez'n, moi doun: niet zeuren, gewoon doen. Achter het bord zat de P."); openSpreuk(); },
+  spreuk(){ if(F(3).spreuk) return say("Nait soez'n, moar doun: niet zeuren, gewoon doen. Achter het bord zat de P."); openSpreuk(); },
   trekker(){
     S.f.tractor = !S.f.tractor; save(); applyVisuals();
     if(S.f.tractor){ S.ach.tractor = true; save(); beep(80, .4, 'sawtooth', .05); setTimeout(() => beep(90, .3, 'sawtooth', .05), 300);
@@ -153,7 +153,7 @@ function openKarn(){
 }
 
 /* ---------- puzzel: het spreukenbord (Gronings) ---------- */
-const GRONINGS = [['Moi', 'Hallo, en ook: dag!'], ["Nait soez'n, moi doun", 'Niet zeuren, gewoon doen'], ["Kop d'r veur", 'Zet door, niet opgeven'], ['Wicht', 'Meisje']];
+const GRONINGS = [['Moi', 'Hallo, en ook: dag!'], ["Nait soez'n, moar doun", 'Niet zeuren, gewoon doen'], ["Kop d'r veur", 'Zet door, niet opgeven'], ['Wicht', 'Meisje']];
 function openSpreuk(){
   const pick = S.spk || {};
   const answers = GRONINGS.map(g => g[1]).slice().sort();
@@ -166,10 +166,10 @@ function openSpreuk(){
     body.querySelectorAll('select').forEach(s => s.onchange = () => { pick[s.dataset.i] = s.value; S.spk = pick; save(); });
     body.querySelector('#sp-ok').onclick = () => {
       const wrong = GRONINGS.filter(([, d], i) => pick[i] !== d);
-      if(!wrong.length){ S.f.spreuk = true; S.ach.moi = true; save(); fb('#sp-fb', 'Goud! Roelof tilt het bord van de spijker…', 'good'); return solved(() => { applyVisuals(); say(["Achter het spreukenbord is een letter op de muur geschilderd: P.", ['roelof', "P! Nait soez'n, moi doun: dat zei mijn vader ook altijd."]]); }, 1800); }
+      if(!wrong.length){ S.f.spreuk = true; S.ach.moi = true; save(); fb('#sp-fb', 'Goud! Roelof tilt het bord van de spijker…', 'good'); return solved(() => { applyVisuals(); say(["Achter het spreukenbord is een letter op de muur geschilderd: P.", ['roelof', "P! Nait soez'n, moar doun: dat zei mijn vader ook altijd."]]); }, 1800); }
       nope();
       const [g] = wrong[0];
-      fb('#sp-fb', g === 'Moi' ? 'Moi zeg je in Groningen de hele dag, bij komen én gaan.' : g === 'Wicht' ? 'Een wicht is een jong… wat? (Een jongen is een "jong".)' : g === "Kop d'r veur" ? '"Kop d\'r veur": hoofd ervoor, niet achteruit kijken.' : '"Moi doun" betekent hier: gewoon doen.', 'bad');
+      fb('#sp-fb', g === 'Moi' ? 'Moi zeg je in Groningen de hele dag, bij komen én gaan.' : g === 'Wicht' ? 'Een wicht is een jong… wat? (Een jongen is een "jong".)' : g === "Kop d'r veur" ? '"Kop d\'r veur": hoofd ervoor, niet achteruit kijken.' : '"Moar doun" betekent hier: gewoon doen.', 'bad');
     };
   });
 }
@@ -229,7 +229,8 @@ function intro3(){
   give('oudesleutel');
   say([['sys', "Zaterdagmiddag. Roelof neemt je mee over het erf, door de grote deeldeuren, naar zijn museum."],
        ['roelof', "Dit is mijn museum: het boerenleven van vroeger. Mijn International-trekkers, karntonnen, melkbussen: alles wat ik kon vinden, en het meeste heb ik zelf weer opgeknapt."],
-       ['roelof', "En dit is het kistje uit de borg Thedema. Gevonden in 2012, toen we de hooizolder verbouwden. Nu hebben we eindelijk de sleutel!"]], () => { S.f.introDone = true; save(); });
+       ['roelof', "En dit is het kistje uit de borg Thedema. Gevonden in 2012, toen we de hooizolder verbouwden. Nu hebben we eindelijk de sleutel!"],
+       ['sys', "De oude sleutel zit in je rugzak. " + useHow('de oude sleutel', 'het kistje op de witte tafel')]], () => { S.f.introDone = true; save(); });
 }
 function win3(){
   S.f.out3 = true; save(); applyVisuals(); chord([523,659,784,1046,1318], 120);

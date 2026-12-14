@@ -84,7 +84,7 @@ npm run validate                # de hele site bouwen
 | `css/` | `base` (tokens: eikenhout, baksteenrood, strogoud; gedeelde puzzelonderdelen `.opts`, `.note-paper`, `.keypad`, `.dial`), `chapter1` … `chapter4`, `phone`, `animations` (als laatste: de noodstop) |
 | `scenes/*.svg` | `erf` (`ef-`), `hal` (`hl-`), `stal` (`ps-`), `zolder` (`zl-`), `kamer` (`km-`, één tekening met per B&B-kamer eigen behang en beddengoed), `museum` (`mu-`), `dak` (`dk-`), `zaal` (`za-`), `tuin` (`tn-`). Klikvlakken staan als laatste |
 | `js/boot.js` | Haalt de kamers op, laadt de scripts; `GAME_VERSION` |
-| `js/core.js` | Motor: `S`, opslaan, `unlocked`/`setUnlocked`, geluid, `say()`, `WHO`/`FACES`/`NARRATOR`, `ITEMS`, `vis()`, `ROOMS`, `go()`, `gag()`, `openModal()`, `fb()`, `solved()` |
+| `js/core.js` | Motor: `S`, opslaan, `unlocked`/`setUnlocked`, geluid, `say()`, `WHO`/`FACES`/`NARRATOR`, `ITEMS`, `useHow()`, `vis()`, `ROOMS`, `go()`, `gag()`, `openModal()`, `fb()`, `solved()` |
 | `js/chapter1.js` … `chapter4.js` | Per hoofdstuk: dingen, `applyX()`, klikvlakken (`H`, in hoofdstuk 1 aangemaakt), puzzels, `introN()`, `winN()` |
 | `js/items.js`, `js/hints.js` | `useItem` (hoofdstuk 4 via `useItem4`), `HINTS` en `stage1()` … `stage4()` |
 | `js/app.js` | Hoofdstukken (`startCh(n)`, `CH_START`), eindschermen (`CH_END`, `PROMO`), scores, prestaties (`ACH`), de folder (`openFolder()`), titelmenu, app |
@@ -144,7 +144,7 @@ Hoofdstuk 3, zaterdagmiddag (museum en platte dak):
 | Kistje van Thedema | Oude sleutel op het kistje → briefje en akkerkaart | `kistOpen` |
 | Decimaalbascule (1 kg houdt 10 kg in evenwicht) | **5 + 2 kg** op het schaaltje; een mud aardappelen weegt **70 kg** → **G** | `bascule` |
 | Karnton (van melk naar boter) | Melken, nacht laten staan, room afscheppen, karnen, karnemelk eruit, kneden en zouten → **R** | `karn` |
-| Spreukenbord (Gronings) | Moi = hallo en dag; Nait soez'n, moi doun = niet zeuren, gewoon doen; Kop d'r veur = zet door; Wicht = meisje → **P** | `spreuk` |
+| Spreukenbord (Gronings) | Moi = hallo en dag; Nait soez'n, moar doun = niet zeuren, gewoon doen; Kop d'r veur = zet door; Wicht = meisje → **P** | `spreuk` |
 | Akkers (vruchtwisseling) | Dak, kaart op de akkers (kool, graan en suikerbieten: wat Roelof zelf verbouwde): 1922 **A graan, B kool, C suikerbieten**; 1923 **A suikerbieten, B graan, C kool** → **U** | `akkers` |
 | Het woord | Kistje: **GRUP** (de mestgoot in de koestal) | `out3` |
 
@@ -170,6 +170,7 @@ Prestaties (`ACH`): `paardje`, `ree`, `haas`, `moi` (het welkomsbord 2×, of het
 ## Valkuilen
 
 Alles uit de blueprint en het Sinterklaas-spel geldt. Vooral:
+- **Leg de rugzak uit waar je hem voor het eerst nodig hebt.** Spelers zien de vakjes onder het speelveld niet vanzelf als iets om eerst aan te klikken. `useHow(ding, doel)` geeft de zin (klik/tik, onder of rechts naast het speelveld); hij staat bij de zaklamp (hoofdstuk 1) en bij de oude sleutel en het kistje (hoofdstuk 3, dat je ook los kunt starten). Liggend op een telefoon is alleen het woord "Rugzak" te zien, niet de uitleg ernaast.
 - **Klikvlak-ids delen één naamruimte.** `roelof`, `ditty` en `paardje` bestaan in meer kamers: elk volgend hoofdstuk bewaart de vorige handler (`H1`, `H2`, `H3`) en geeft door als de kamer niet de zijne is.
 - **SVG-ids en CSS-klassen zijn globaal:** gebruik het voorvoegsel van de kamer.
 - **Volgorde in een SVG = wat ervoor staat.** De vloer van het museum staat vroeg in het bestand, anders bedekt hij de karntonnen.

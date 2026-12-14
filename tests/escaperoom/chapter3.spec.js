@@ -66,6 +66,15 @@ test('hoofdstuk 3: het kistje, vier letters en het woord GRUP', async ({ page })
   await expect(page.locator('#mu-hydro84-pass')).toBeVisible();
   expect(await page.locator('#mu-hydro84-pass .mu-hydro84-drive').evaluate(el => getComputedStyle(el).animationName)).toBe('muHydroPass');
 
+  // zonder de sleutel gekozen legt het kistje uit hoe je de rugzak gebruikt
+  await hs(page, 'kistje');
+  await expect(page.locator('#dialog')).toBeVisible();
+  await expect(async () => {
+    await page.locator('#dialog').dispatchEvent('click');
+    await expect(page.locator('#d-txt')).toContainText('Klik in je rugzak (onder het speelveld) eerst op de oude sleutel en dan op het kistje.', { timeout: 300 });
+  }).toPass();
+  await skip(page);
+
   await useSlot(page, 'Oude sleutel');
   await hs(page, 'kistje'); await skip(page);
   await expect(page.locator('.note-paper')).toContainText('vier letters');
