@@ -95,12 +95,14 @@
     <path d="M1455 404 l4.5 -16 l4.5 16z" />
   </g>
 
-  <!-- grote bomen achter de boerderij -->
+  <!-- grote bomen achter de boerderij: elke kroon heeft een eigen stam, anders zweeft er een groene bol -->
   <g id="ef-bomen" class="ef-trees">
     <rect x="96" y="250" width="22" height="260" fill="#5a4030" />
+    <rect x="32" y="320" width="16" height="180" fill="#5a4030" />
     <circle cx="108" cy="230" r="110" fill="url(#efTree)" />
     <circle cx="40" cy="300" r="80" fill="url(#efTree)" />
     <rect x="1300" y="150" width="26" height="370" fill="#5a4030" />
+    <rect x="1412" y="250" width="18" height="232" fill="#5a4030" />
     <circle class="ef-leaf" cx="1310" cy="160" r="130" fill="url(#efTree)" />
     <circle class="ef-leaf b" cx="1420" cy="230" r="100" fill="url(#efTree)" />
     <circle class="ef-leaf" cx="1210" cy="120" r="90" fill="url(#efTree)" />
