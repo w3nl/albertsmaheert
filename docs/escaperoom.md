@@ -175,6 +175,7 @@ Alles uit de blueprint en het Sinterklaas-spel geldt. Vooral:
 - **SVG-ids en CSS-klassen zijn globaal:** gebruik het voorvoegsel van de kamer.
 - **Volgorde in een SVG = wat ervoor staat.** De vloer van het museum staat vroeg in het bestand, anders bedekt hij de karntonnen.
 - Animeer nooit een groep met een eigen `transform`-attribuut; zet er een groep omheen.
+- **Wat ergens aan hangt, beweegt mee.** Zet het in dezelfde groep als wat zwaait (zoals het rechtertouw in `#zl-hook` op de hooizolder, die om het punt onder de katrol draait), anders hangt de haak los van het touw.
 - Een nieuwe kamer: `scenes/<naam>.svg`, `scenes` in `boot.js`, `CORE` in `sw.js`, `ROOMS` in `core.js` (met een `applyX()`), `ambKey()`, `contLine()`, en `tests/escaperoom/motion.spec.js`.
 - **Verhoog `CACHE` in `sw.js` (`amh-vN`) en `GAME_VERSION` in `js/boot.js` samen** bij elke wijziging; de test controleert het. De service worker wist alleen zijn eigen oude caches (`amh-`).
 - Elke puzzel heeft twee hints in `HINTS`: een duwtje en het antwoord. Elk fout antwoord krijgt een grapje én een duwtje.
