@@ -111,8 +111,9 @@
       <circle cx="1400" cy="246" r="5" fill="#2a2e33" />
       <path d="M1400 226 v-6" stroke="#2a2e33" stroke-width="5" />
     </g>
-    <path id="zl-rope" d="M1380 246 V520 M1420 246 V420" stroke="#b8925a" stroke-width="4" />
-    <g id="zl-hook"><path d="M1420 420 v14 a8 8 0 1 1 -10 6" stroke="#5a5f66" stroke-width="4" fill="none" /></g>
+    <path id="zl-rope" d="M1380 246 V520" stroke="#b8925a" stroke-width="4" />
+    <!-- het touw met de haak zwaait als geheel om de katrol -->
+    <g id="zl-hook"><path d="M1420 246 V420" stroke="#b8925a" stroke-width="4" /><path d="M1420 420 v14 a8 8 0 1 1 -10 6" stroke="#5a5f66" stroke-width="4" fill="none" /></g>
   </g>
   <!-- een koelkastje met folders, en een quilt aan de muur (zoals op de echte overloop) -->
   <g id="zl-koelkast">
